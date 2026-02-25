@@ -22,7 +22,7 @@ export const getMessages = query({
             const me = await ctx.db
                 .query("users")
                 .withIndex("by_tokenIdentifier", (q) =>
-                    q.eq("tokenIdentifier", args.currentTokenIdentifier)
+                    q.eq("tokenIdentifier", args.currentTokenIdentifier!)
                 )
                 .unique();
             myId = me?._id;
@@ -77,7 +77,7 @@ export const send = mutation({
             sender = await ctx.db
                 .query("users")
                 .withIndex("by_tokenIdentifier", (q) =>
-                    q.eq("tokenIdentifier", args.currentTokenIdentifier)
+                    q.eq("tokenIdentifier", args.currentTokenIdentifier!)
                 )
                 .unique();
         }
@@ -138,7 +138,7 @@ export const remove = mutation({
             sender = await ctx.db
                 .query("users")
                 .withIndex("by_tokenIdentifier", (q) =>
-                    q.eq("tokenIdentifier", args.currentTokenIdentifier)
+                    q.eq("tokenIdentifier", args.currentTokenIdentifier!)
                 )
                 .unique();
         }

@@ -21,7 +21,7 @@ export const toggle = mutation({
             user = await ctx.db
                 .query("users")
                 .withIndex("by_tokenIdentifier", (q) =>
-                    q.eq("tokenIdentifier", args.currentTokenIdentifier)
+                    q.eq("tokenIdentifier", args.currentTokenIdentifier!)
                 )
                 .unique();
         }
