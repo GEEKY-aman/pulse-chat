@@ -54,7 +54,7 @@ export function ChatArea({ conversationId }: ChatAreaProps) {
     const toggleReaction = useMutation(api.reactions.toggle);
     const markAsRead = useMutation(api.read.markAsRead);
 
-    const typingTimeoutRef = useRef<NodeJS.Timeout | undefined>();
+    const typingTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
     // Smart auto-scroll: track scroll position
     const handleScroll = useCallback(() => {
@@ -162,7 +162,7 @@ export function ChatArea({ conversationId }: ChatAreaProps) {
     const getHeaderInfo = () => {
         if (!currentConv) return { name: "Chat", subtitle: "", image: "", isOnline: false, isGroup: false };
         const isGroup = currentConv.isGroup;
-        const name = isGroup ? currentConv.name : currentConv.otherUser?.name || "Unknown User";
+        const name = isGroup ? (currentConv.name || "Group Chat") : (currentConv.otherUser?.name || "Unknown User");
         const image = isGroup ? "" : currentConv.otherUser?.image || "";
         const isOnline = isGroup ? false : currentConv.otherUser?.isOnline || false;
         const subtitle = isGroup ? `${currentConv.memberCount} members` : isOnline ? "Online" : "Offline";
